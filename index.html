@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>BILLIARDS — 友達と囲む、夜のビリヤード台</title>
-  <meta name="description" content="部屋コードで集まる3Dオンラインのお店。ビリヤード、ダーツ、自由なカクテル作り。">
+  <meta name="description" content="部屋コードで集まる3Dオンラインのお店。ビリヤード、ダーツ、自由なカクテル作り、キャラクリエイト。">
   <meta property="og:title" content="BILLIARDS">
   <meta property="og:description" content="友達と囲む、夜のビリヤード台。リンクを開くだけで遊べるよ。">
   <link rel="icon" href="favicon.ico">
@@ -50,7 +50,7 @@
       window.cancelAnimationFrame = function (id) { q = q.filter(function (x) { return x.id !== id; }); };
       try { w = new Worker(URL.createObjectURL(new Blob(["setInterval(function(){postMessage(0)},50)"], { type: "text/javascript" }))); w.onmessage = function () { if (document.hidden && q.length) run(); }; } catch (e) {}
     })();
-    var V = "?v=3", $ = function (id) { return document.getElementById(id); }, unity = null, canvas = $("unity-canvas");
+    var V = "?v=4", $ = function (id) { return document.getElementById(id); }, unity = null, canvas = $("unity-canvas");
     function progress(p) { $("fill").style.width = Math.round(p * 100) + "%"; $("msg").textContent = p < .9 ? "読み込み中… " + Math.round(p / .9 * 100) + "%" : "お店を開けています…"; }
 
     // ゲーム内の入力欄の代わり（日本語入力と貼り付けができる）
