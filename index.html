@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>BILLIARDS — 友達と囲む、夜のビリヤード台</title>
-  <meta name="description" content="部屋コードで集まって遊ぶ3Dオンラインビリヤード。ナインボールとエイトボール、1対1からチーム戦まで。">
+  <meta name="description" content="部屋コードで集まる3Dオンラインのお店。ビリヤード、ダーツ、自由なカクテル作り。">
   <meta property="og:title" content="BILLIARDS">
   <meta property="og:description" content="友達と囲む、夜のビリヤード台。リンクを開くだけで遊べるよ。">
   <link rel="icon" href="favicon.ico">
@@ -40,7 +40,17 @@
     <div><button type="button" id="askno">やめる</button><button type="submit">決定</button></div>
   </form></div>
   <script>
-    var V = "?v=2", $ = function (id) { return document.getElementById(id); }, unity = null, canvas = $("unity-canvas");
+    // ほかのタブを見ている間もゲームを止めない（招待を送りに行っただけで、部屋の接続が切れてしまうため）
+    (function () {
+      var raf = window.requestAnimationFrame.bind(window), q = [], armed = false, w;
+      function run() { var t = performance.now(), a = q; q = []; for (var i = 0; i < a.length; i++) a[i].f(t); }
+      function arm() { if (armed) return; armed = true; raf(function () { armed = false; run(); }); }
+      var n = 0;
+      window.requestAnimationFrame = function (f) { q.push({ id: ++n, f: f }); arm(); return n; };
+      window.cancelAnimationFrame = function (id) { q = q.filter(function (x) { return x.id !== id; }); };
+      try { w = new Worker(URL.createObjectURL(new Blob(["setInterval(function(){postMessage(0)},50)"], { type: "text/javascript" }))); w.onmessage = function () { if (document.hidden && q.length) run(); }; } catch (e) {}
+    })();
+    var V = "?v=3", $ = function (id) { return document.getElementById(id); }, unity = null, canvas = $("unity-canvas");
     function progress(p) { $("fill").style.width = Math.round(p * 100) + "%"; $("msg").textContent = p < .9 ? "読み込み中… " + Math.round(p / .9 * 100) + "%" : "お店を開けています…"; }
 
     // ゲーム内の入力欄の代わり（日本語入力と貼り付けができる）
