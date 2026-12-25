@@ -50,7 +50,7 @@
       window.cancelAnimationFrame = function (id) { q = q.filter(function (x) { return x.id !== id; }); };
       try { w = new Worker(URL.createObjectURL(new Blob(["setInterval(function(){postMessage(0)},50)"], { type: "text/javascript" }))); w.onmessage = function () { if (document.hidden && q.length) run(); }; } catch (e) {}
     })();
-    var V = "?v=7", $ = function (id) { return document.getElementById(id); }, unity = null, canvas = $("unity-canvas");
+    var V = "?v=8", $ = function (id) { return document.getElementById(id); }, unity = null, canvas = $("unity-canvas");
     function progress(p) { $("fill").style.width = Math.round(p * 100) + "%"; $("msg").textContent = p < .9 ? "読み込み中… " + Math.round(p / .9 * 100) + "%" : "お店を開けています…"; }
 
     // ゲーム内の入力欄の代わり（日本語入力と貼り付けができる）
