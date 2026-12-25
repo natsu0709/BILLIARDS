@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>BILLIARDS — 友達と囲む、夜のビリヤード台</title>
+  <title>Our BAR — 友達と集まる、夜のバー</title>
   <meta name="description" content="部屋コードで集まる3Dオンラインのお店。ビリヤード、ダーツ、自由なカクテル作り、キャラクリエイト。">
-  <meta property="og:title" content="BILLIARDS">
-  <meta property="og:description" content="友達と囲む、夜のビリヤード台。リンクを開くだけで遊べるよ。">
+  <meta property="og:title" content="Our BAR">
+  <meta property="og:description" content="友達と集まる、夜のバー。リンクを開くだけで遊べるよ。">
   <link rel="icon" href="favicon.ico">
   <style>
     html, body { margin: 0; height: 100%; background: #0c0908; overflow: hidden; font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; color: #f5e8d1; }
@@ -30,8 +30,8 @@
 <body>
   <canvas id="unity-canvas" tabindex="-1"></canvas>
   <div id="loading">
-    <div id="logo">BILLIARDS</div>
-    <div id="sub">友達と囲む、夜のビリヤード台</div>
+    <div id="logo">Our BAR</div>
+    <div id="sub">友達と集まる、夜のバー</div>
     <div id="bar"><div id="fill"></div></div>
     <div id="msg">準備しています…</div>
   </div>
@@ -50,7 +50,7 @@
       window.cancelAnimationFrame = function (id) { q = q.filter(function (x) { return x.id !== id; }); };
       try { w = new Worker(URL.createObjectURL(new Blob(["setInterval(function(){postMessage(0)},50)"], { type: "text/javascript" }))); w.onmessage = function () { if (document.hidden && q.length) run(); }; } catch (e) {}
     })();
-    var V = "?v=5", $ = function (id) { return document.getElementById(id); }, unity = null, canvas = $("unity-canvas");
+    var V = "?v=6", $ = function (id) { return document.getElementById(id); }, unity = null, canvas = $("unity-canvas");
     function progress(p) { $("fill").style.width = Math.round(p * 100) + "%"; $("msg").textContent = p < .9 ? "読み込み中… " + Math.round(p / .9 * 100) + "%" : "お店を開けています…"; }
 
     // ゲーム内の入力欄の代わり（日本語入力と貼り付けができる）
@@ -74,7 +74,7 @@
     s.onload = function () {
       createUnityInstance(canvas, {
         dataUrl: "Build/Web.data.unityweb" + V, frameworkUrl: "Build/Web.framework.js.unityweb" + V, codeUrl: "Build/Web.wasm.unityweb" + V,
-        streamingAssetsUrl: "StreamingAssets", companyName: "NATSU.WORKS", productName: "BILLIARDS", productVersion: "0.1.0",
+        streamingAssetsUrl: "StreamingAssets", companyName: "NATSU.WORKS", productName: "Our BAR", productVersion: "0.1.0",
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
         showBanner: function (m, type) { if (type === "error") $("msg").textContent = m; }
       }, progress).then(function (u) { unity = u; $("loading").style.display = "none"; canvas.focus(); })
